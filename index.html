@@ -5,30 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>내 방 여행하는 방법</title>
   <meta name="description" content="마크다운으로 쓰는 나의 블로그">
-  <script>
-    /* 깜빡임 방지: 화면이 그려지기 전에 테마를 먼저 적용한다 */
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">★ 어서와요 ★ 같이 영어일기를 써 보아요 ★ 쓸 때마다 영어 실력이 Up Up Up ★ 어서와요 ★ 같이 영어일기를 써 보아요 ★ 쓸 때마다 영어 실력이 Up Up Up ★ 어서와요 ★ 같이 영어일기를 써 보아요 ★ 쓸 때마다 영어 실력이 Up Up Up ★ 어서와요 ★ 같이 영어일기를 써 보아요 ★ 쓸 때마다 영어 실력이 Up Up Up</div>
+  </div>
+
   <header class="site-header">
     <div class="container">
       <a class="site-title" href="index.html">내 방 여행하는 방법</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환"></button>
     </div>
   </header>
 
   <main class="container">
-    <h1 class="page-title"><span aria-hidden="true">📝</span> 글 목록</h1>
+    <section class="hero">
+      <p class="hero-label">welcome!</p>
+      <h1>내 방 여행하는 방법</h1>
+      <p class="hero-sub">현재 최대 관심사는 영어공부</p>
+    </section>
+
     <div id="content" aria-live="polite">
       <p class="notice">불러오는 중...</p>
     </div>
@@ -38,7 +34,7 @@
     <div class="container">© 내 방 여행하는 방법</div>
   </footer>
 
-  <script src="js/theme.js"></script>
-  <script src="js/list.js?v=2"></script>
+  <script src="js/title-date.js?v=1"></script>
+  <script src="js/list.js?v=4"></script>
 </body>
 </html>

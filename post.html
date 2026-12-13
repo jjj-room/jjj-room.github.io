@@ -4,33 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>글 읽기 - 내 방 여행하는 방법</title>
-  <script>
-    /* 깜빡임 방지: 화면이 그려지기 전에 테마를 먼저 적용한다 */
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="site-title" href="index.html">내 방 여행하는 방법</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환"></button>
     </div>
   </header>
 
   <main class="container">
-    <a class="back-link" href="index.html">← 목록으로</a>
-    <article id="content" class="post" aria-live="polite">
-      <p class="notice">불러오는 중...</p>
-    </article>
+    <div class="post-wrap">
+      <a class="back-link" href="index.html">← 목록으로</a>
+      <article id="content" class="post" aria-live="polite">
+        <p class="notice">불러오는 중...</p>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -38,7 +27,7 @@
   </footer>
 
   <script src="js/markdown.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/post.js?v=3"></script>
+  <script src="js/title-date.js?v=1"></script>
+  <script src="js/post.js?v=4"></script>
 </body>
 </html>

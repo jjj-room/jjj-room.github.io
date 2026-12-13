@@ -28,15 +28,18 @@
       var li = document.createElement('li');
       li.className = 'post-item';
 
+      // 제목 앞에 날짜가 있으면 배지에 쓰고, 제목에서는 뺀다.
+      var parts = TitleDate.split(post.title);
+
       var h2 = document.createElement('h2');
       var a = document.createElement('a');
       a.href = 'post.html?slug=' + encodeURIComponent(post.slug);
-      a.textContent = post.title;
+      a.textContent = parts.title;
       h2.appendChild(a);
 
       var date = document.createElement('p');
       date.className = 'post-date';
-      date.textContent = formatDate(post.date);
+      date.textContent = formatDate(parts.date || post.date);
 
       li.appendChild(h2);
       li.appendChild(date);

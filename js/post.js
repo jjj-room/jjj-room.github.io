@@ -35,7 +35,9 @@
           return res.text();
         })
         .then(function (md) {
-          document.title = post.title + ' - 내 방 여행하는 방법';
+          // 제목 앞에 날짜가 있으면 배지에 쓰고, 제목에서는 뺀다.
+          var parts = TitleDate.split(post.title);
+          document.title = parts.title + ' - 내 방 여행하는 방법';
           content.innerHTML = Markdown.render(md);
 
           // 글 안의 상대 경로 이미지(예: images/a.png)는 posts 폴더 기준으로 읽는다.
@@ -48,10 +50,16 @@
 
           var meta = document.createElement('p');
           meta.className = 'post-meta';
-          meta.textContent = formatDate(post.date);
+          meta.textContent = formatDate(parts.date || post.date);
 
           var h1 = content.querySelector('h1');
-          if (h1) { h1.after(meta); } else { content.prepend(meta); }
+          if (h1) {
+            // 본문 첫 제목(# ...)에도 날짜가 있으면 같이 뺀다.
+            h1.textContent = TitleDate.split(h1.textContent).title;
+            h1.after(meta);
+          } else {
+            content.prepend(meta);
+          }
         });
     })
     .catch(function () {
