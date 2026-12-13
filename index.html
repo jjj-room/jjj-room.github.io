@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 방 여행하는 방법</title>
+  <meta name="description" content="마크다운으로 쓰는 나의 블로그">
+  <script>
+    /* 깜빡임 방지: 화면이 그려지기 전에 테마를 먼저 적용한다 */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">내 방 여행하는 방법</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title"><span aria-hidden="true">📝</span> 글 목록</h1>
+    <div id="content" aria-live="polite">
+      <p class="notice">불러오는 중...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 내 방 여행하는 방법</div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/list.js?v=2"></script>
+</body>
+</html>
